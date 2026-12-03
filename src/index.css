@@ -16,12 +16,25 @@ a:hover {
     color: #535bf2;
 }
 
+/*
+ * Current app builds size their WebView to this page's height (see
+ * reportHeight in main.jsx) and scroll the whole screen, so the page never
+ * scrolls itself. They identify themselves with ?theme, which main.jsx turns
+ * into data-app-sized. Older builds keep a fixed-height WebView and need the
+ * page to scroll inside it, so overflow stays at its default for them.
+ */
+html[data-app-sized],
+html[data-app-sized] body {
+    overflow: hidden;
+}
+
 body {
     margin: 0;
-    display: flex;
-    place-items: center;
     min-width: 320px;
-    min-height: 100vh;
+}
+
+#root {
+    width: 100%;
 }
 
 h1 {
@@ -56,7 +69,7 @@ button:focus-visible {
     border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;
-    border: 5px solid black;
+    border: 5px solid currentColor;
     margin: 0 calc(50vw - 24px);
     border-bottom-color: transparent;
     animation: rotation 1s linear infinite;
@@ -90,6 +103,13 @@ button:focus-visible {
 .taxbit-label:empty,
 .taxbit-secondary-actions:empty {
     display: none;
+}
+
+/* Nothing on the form is editable in the app: hide every Summary "Edit" button. */
+button[aria-label^='Edit '],
+.taxbit-row-edit-button,
+.taxbit-row-edit-button-content {
+    display: none !important;
 }
 
 .taxbit-footer > .taxbit-step-actions {

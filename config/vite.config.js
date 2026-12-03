@@ -7,6 +7,7 @@ export default defineConfig({
     host: true
   },
   root: 'src',
+  base: './',
   build: {
     outDir: '../',
     emptyOutDir: false,
