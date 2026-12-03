@@ -1,0 +1,52 @@
+/*
+ * The Taxbit SDK's colors are built for a white page (WCAG AA on white).
+ * The app passes ?theme=dark|light when it opens the page. Without the
+ * param (older app builds) the page keeps an opaque white background so the
+ * SDK's text is always readable.
+ */
+html[data-theme='light'] {
+    color-scheme: light;
+    background: #ffffff;
+    color: #12263f;
+}
+
+html[data-theme='light'] body {
+    background: #ffffff;
+}
+
+html[data-theme='dark'] {
+    color-scheme: dark;
+    background: transparent;
+    color: #f2f2f2;
+
+    --taxbit-color-text: #f2f2f2;
+    --taxbit-color-text-muted: #b8bfca;
+    --taxbit-color-border: #8a94a6;
+    --taxbit-color-divider: #3a3f47;
+    --taxbit-color-field: #26282c;
+    --taxbit-color-placeholder: #9aa0a6;
+    --taxbit-color-primary: #4d9fff;
+    --taxbit-color-primary-hover: #7bb6ff;
+    --taxbit-color-primary-disabled: #4a5260;
+    --taxbit-color-on-primary: #0b0b0b;
+    --taxbit-color-secondary-bg: #2a2d31;
+    --taxbit-color-secondary-bg-hover: #35383d;
+    --taxbit-color-secondary-text: #f2f2f2;
+    --taxbit-color-secondary-text-hover: #ffffff;
+    --taxbit-color-error: #ff8a8a;
+    --taxbit-color-success: #5fd38d;
+    --taxbit-color-warning: #f0b44c;
+    --taxbit-color-info: #8db4ff;
+}
+
+html[data-theme='dark'] body {
+    background: transparent;
+    color: #f2f2f2;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+    background-color: var(--taxbit-color-field);
+    color: var(--taxbit-color-text);
+}
